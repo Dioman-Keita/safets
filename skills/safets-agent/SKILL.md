@@ -30,9 +30,9 @@ SafeTS is read-only: it reports runtime crash risks and suggestions, but does no
 Use the scoped npm package. The installed binary is still `safets`.
 
 ```bash
-npm install --save-dev @safets-org/cli typescript
-bun add -D @safets-org/cli typescript
-pnpm add -D @safets-org/cli typescript
+npm install --save-dev @safets-org/cli typescript@6
+bun add -D @safets-org/cli typescript@6
+pnpm add -D @safets-org/cli typescript@6
 ```
 
 Run after installing:
@@ -103,6 +103,8 @@ git add .safets-baseline.json
 git commit -m "chore: add SafeTS baseline"
 safets doctor --fail-on-new
 ```
+
+Baseline matching ignores line numbers (file + pattern + expression), so line shifts alone never create new findings; there is no need to regenerate the baseline after unrelated edits.
 
 The baseline stores scan options such as `includeTests`. If those options differ later, regenerate the baseline intentionally.
 

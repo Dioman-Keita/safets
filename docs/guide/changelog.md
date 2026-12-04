@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix: with TypeScript 7 installed (no JavaScript compiler API), SafeTS now exits with a clear error instead of silently falling back and reporting a clean scan. The `typescript` peer dependency is now `>=4.9.0 <7`, and install instructions pin `typescript@6`.
+- Fix: `--fail-on-new` no longer reports known crashes as new when unrelated edits shift line numbers; baseline matching now uses file + pattern + expression, with lines only as a tiebreaker. Existing baselines keep working.
+
 ## v1.0.3
 
 - Fix: GitHub Action blocks new `doctor` findings by default

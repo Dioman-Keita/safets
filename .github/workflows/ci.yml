@@ -89,13 +89,27 @@ jobs:
           mkdir smoke-project
           cd smoke-project
           npm init -y
-          npm install ../"$TARBALL" typescript @types/node
+          npm install ../"$TARBALL" typescript@6 @types/node
           test -f node_modules/@safets-org/cli/package.json
           test -f node_modules/@safets-org/cli/dist/index.js
           node -e 'const pkg=require("./node_modules/@safets-org/cli/package.json"); if (pkg.bin?.safets !== "dist/index.js") { throw new Error("unexpected bin entry"); }'
           npx safets doctor > output.txt
           grep -q "SafeTS v" output.txt
           grep -Eq "OK No potential runtime crashes found|Runtime Safety Report" output.txt
+
+      - name: Reject TypeScript 7 with a clear error
+        shell: bash
+        working-directory: smoke-project
+        run: |
+          set -euo pipefail
+          # TypeScript 7 ships no compiler API: SafeTS must fail loudly, not report a clean scan.
+          npm install --no-save --legacy-peer-deps typescript@7
+          if npx safets doctor > ts7-output.txt 2>&1; then
+            cat ts7-output.txt
+            echo "Expected safets doctor to fail with TypeScript 7"
+            exit 1
+          fi
+          grep -q "does not expose the compiler API" ts7-output.txt
 
   safets-action:
     name: SafeTS Action dogfood

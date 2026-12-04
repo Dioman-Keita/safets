@@ -3,10 +3,11 @@
 import { createRequire } from "module";
 import { Worker, type WorkerOptions } from "node:worker_threads";
 import { analyze, loadProgramRobust } from "./analyze.ts";
-import { checkBaselineOptionsMismatch, isNew, loadBaseline, saveBaseline } from "./reporters/baseline.ts";
+import { checkBaselineOptionsMismatch, findNewCrashes, loadBaseline, saveBaseline } from "./reporters/baseline.ts";
 import { printBaselineMismatchWarning, printDebt, printDoctor, printFix } from "./reporters/index.ts";
 import { printJsonReport } from "./reporters/json.ts";
 import { c } from "./utils/colors.ts";
+import { getTypeScriptSupportError } from "./utils/typescript-support.ts";
 import type { CrashReport, ProgramResult } from "./utils/types.ts";
 
 const COMMANDS = new Set(["doctor", "fix", "debt", "baseline"]);
@@ -265,6 +266,16 @@ if (command !== "doctor" && withBase) {
   process.exit(1);
 }
 
+const typeScriptSupportError = getTypeScriptSupportError();
+if (typeScriptSupportError) {
+  if (jsonOutput) {
+    console.log(JSON.stringify({ error: "Unsupported TypeScript version", message: typeScriptSupportError }, null, 2));
+  } else {
+    console.error(c.red(`\n  x ${typeScriptSupportError}\n`));
+  }
+  process.exit(1);
+}
+
 let analysisResult: AnalysisResult;
 try {
   analysisResult = jsonOutput
@@ -289,7 +300,7 @@ const baselineMismatch = baseline
 if (jsonOutput) {
   const comparableBase = baselineMismatch ? null : baseline;
   const newCrashes = comparableBase
-    ? crashes.filter((crash) => isNew(crash, comparableBase))
+    ? [...findNewCrashes(crashes, comparableBase, root)]
     : crashes;
   const failOnNewWillFail =
     command === "doctor" &&

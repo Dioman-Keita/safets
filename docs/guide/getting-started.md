@@ -6,7 +6,7 @@ SafeTS works with npm, pnpm, and Bun projects. Install the scoped package as a d
 
 <PackageManagerTabs mode="install" />
 
-If TypeScript is already installed in your project, you can omit `typescript` from the install command.
+If TypeScript 4.9–6.x is already installed in your project, you can omit `typescript@6` from the install command. TypeScript 7 is not supported yet: it ships a native compiler without the JavaScript compiler API SafeTS relies on, and SafeTS exits with an error when it finds it.
 
 ## Your first scan
 
