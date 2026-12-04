@@ -38,7 +38,7 @@ type PackageManager = {
 const managers: PackageManager[] = [
   {
     name: "npm",
-    install: "npm install --save-dev @safets-org/cli typescript",
+    install: "npm install --save-dev @safets-org/cli typescript@6",
     run: "npx safets doctor",
     fix: "npx safets fix",
     baseline: "npx safets baseline",
@@ -47,7 +47,7 @@ const managers: PackageManager[] = [
   },
   {
     name: "pnpm",
-    install: "pnpm add -D @safets-org/cli typescript",
+    install: "pnpm add -D @safets-org/cli typescript@6",
     run: "pnpm exec safets doctor",
     fix: "pnpm exec safets fix",
     baseline: "pnpm exec safets baseline",
@@ -56,7 +56,7 @@ const managers: PackageManager[] = [
   },
   {
     name: "bun",
-    install: "bun add -D @safets-org/cli typescript",
+    install: "bun add -D @safets-org/cli typescript@6",
     run: "bunx safets doctor",
     fix: "bunx safets fix",
     baseline: "bunx safets baseline",

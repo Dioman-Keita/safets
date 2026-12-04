@@ -76,6 +76,7 @@ Filtering rules live here: `SKIP_DIRS` (node_modules, dist, generated dirs, etc.
 ## Conventions
 
 - Pure ESM (`"type": "module"`), targets Node, strict TS with `noUncheckedIndexedAccess`.
+- Supports TypeScript `>=4.9 <7` (peer dependency). TypeScript 7 ships no JS compiler API; `src/utils/typescript-support.ts` makes the CLI exit with a clear error for it. Never touch `ts.*` at module top level (build such values lazily), or TS 7 crashes at import before that check runs.
 - Exit codes: `0` success; `1` invalid CLI usage, incompatible `--fail-on-new` baseline, or new crashes found. Detectors must degrade gracefully (skip a file) rather than throw.
 - Commands: `doctor` (default), `fix`, `debt`, `baseline`. Flags: `--include-tests`, `--baseline`, `--fail-on-new`, `--json`, `--help`, `--version`.
 - When changing CLI behavior, flags, or JSON shape, update `README.md`, `docs/`, the `safets-agent` skill (`skills/safets-agent/SKILL.md`), and `action.yml` inputs together.

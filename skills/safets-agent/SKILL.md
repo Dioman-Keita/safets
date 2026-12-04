@@ -30,9 +30,9 @@ SafeTS is read-only: it reports runtime crash risks and suggestions, but does no
 Use the scoped npm package. The installed binary is still `safets`.
 
 ```bash
-npm install --save-dev @safets-org/cli typescript
-bun add -D @safets-org/cli typescript
-pnpm add -D @safets-org/cli typescript
+npm install --save-dev @safets-org/cli typescript@6
+bun add -D @safets-org/cli typescript@6
+pnpm add -D @safets-org/cli typescript@6
 ```
 
 Run after installing:

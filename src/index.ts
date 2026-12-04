@@ -7,6 +7,7 @@ import { checkBaselineOptionsMismatch, findNewCrashes, loadBaseline, saveBaselin
 import { printBaselineMismatchWarning, printDebt, printDoctor, printFix } from "./reporters/index.ts";
 import { printJsonReport } from "./reporters/json.ts";
 import { c } from "./utils/colors.ts";
+import { getTypeScriptSupportError } from "./utils/typescript-support.ts";
 import type { CrashReport, ProgramResult } from "./utils/types.ts";
 
 const COMMANDS = new Set(["doctor", "fix", "debt", "baseline"]);
@@ -262,6 +263,16 @@ if (command !== "doctor" && failOnNew) {
 
 if (command !== "doctor" && withBase) {
   console.error(c.red("x `--baseline` can only be used with `doctor`.\n"));
+  process.exit(1);
+}
+
+const typeScriptSupportError = getTypeScriptSupportError();
+if (typeScriptSupportError) {
+  if (jsonOutput) {
+    console.log(JSON.stringify({ error: "Unsupported TypeScript version", message: typeScriptSupportError }, null, 2));
+  } else {
+    console.error(c.red(`\n  x ${typeScriptSupportError}\n`));
+  }
   process.exit(1);
 }
 

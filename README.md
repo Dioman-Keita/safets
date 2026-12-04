@@ -15,22 +15,24 @@ Cannot read properties of undefined (reading 'name')
 ## Install
 
 ```bash
-npm install --save-dev @safets-org/cli typescript
+npm install --save-dev @safets-org/cli typescript@6
 ```
 
 With Bun:
 
 ```bash
-bun add -D @safets-org/cli typescript
+bun add -D @safets-org/cli typescript@6
 ```
 
 With pnpm:
 
 ```bash
-pnpm add -D @safets-org/cli typescript
+pnpm add -D @safets-org/cli typescript@6
 ```
 
 No runtime TypeScript loader is required. SafeTS uses the TypeScript compiler already in your project.
+
+SafeTS supports TypeScript 4.9 through 6.x. TypeScript 7 ships a native compiler without the JavaScript compiler API SafeTS relies on, so SafeTS exits with an error instead of analyzing when it finds TypeScript 7.
 
 The npm package is scoped as `@safets-org/cli`, but the installed command is still `safets`.
 

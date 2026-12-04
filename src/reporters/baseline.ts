@@ -55,7 +55,10 @@ export function loadBaseline(root: string): Baseline | null {
 }
 
 // After these tokens a `/` is a division operator; anywhere else it starts a regex.
-const TOKENS_BEFORE_DIVISION = new Set<ts.SyntaxKind>([
+// Built lazily: touching `ts.SyntaxKind` at module load would crash before the
+// CLI can report an unsupported TypeScript install (see typescript-support.ts).
+let tokensBeforeDivision: Set<ts.SyntaxKind> | undefined;
+const getTokensBeforeDivision = (): Set<ts.SyntaxKind> => (tokensBeforeDivision ??= new Set<ts.SyntaxKind>([
   ts.SyntaxKind.Identifier,
   ts.SyntaxKind.PrivateIdentifier,
   ts.SyntaxKind.NumericLiteral,
@@ -75,7 +78,7 @@ const TOKENS_BEFORE_DIVISION = new Set<ts.SyntaxKind>([
   ts.SyntaxKind.TrueKeyword,
   ts.SyntaxKind.FalseKeyword,
   ts.SyntaxKind.NullKeyword,
-]);
+]));
 
 /**
  * Canonical form of a crash expression: the TypeScript tokens joined by a
@@ -96,7 +99,7 @@ function normalizeExpr(expr: string): string {
       kind = scanner.reScanTemplateToken(false);
     } else if (
       (kind === ts.SyntaxKind.SlashToken || kind === ts.SyntaxKind.SlashEqualsToken) &&
-      (previous === undefined || !TOKENS_BEFORE_DIVISION.has(previous))
+      (previous === undefined || !getTokensBeforeDivision().has(previous))
     ) {
       kind = scanner.reScanSlashToken();
     }
